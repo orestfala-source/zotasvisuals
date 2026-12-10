@@ -1,0 +1,62 @@
+{
+  "name": "zontas-launcher",
+  "productName": "Zontas Visuals",
+  "version": "1.8.0",
+  "description": "Zontas Visuals - Minecraft launcher",
+  "main": "src/main.js",
+  "author": "Zontas",
+  "license": "CC0-1.0",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "minecraft-launcher-core": "^3.18.2",
+    "msmc": "^5.0.5"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.zontas.launcher",
+    "productName": "Zontas Visuals",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "!src/**/*.bak-updater",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "ZontasLauncher.exe",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Zontas Visuals",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "include": "build/installer.nsh"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://zotas-bot20.vercel.app/update"
+      }
+    ],
+    "electronDist": "node_modules/electron/dist",
+    "compression": "maximum",
+    "electronLanguages": [
+      "en-US",
+      "ru"
+    ]
+  }
+}

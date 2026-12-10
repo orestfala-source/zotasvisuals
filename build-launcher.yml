@@ -1,0 +1,47 @@
+name: Build launcher
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: launcher/package-lock.json
+
+      - name: Install dependencies
+        working-directory: launcher
+        run: npm ci
+
+      - name: Package
+        working-directory: launcher
+        run: npx electron-builder --win --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Show artifact hashes
+        working-directory: launcher/dist
+        shell: bash
+        run: |
+          sha256sum *.exe || true
+          ls -l
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: zontas-launcher
+          path: |
+            launcher/dist/*.exe
+            launcher/dist/*.blockmap
+            launcher/dist/latest.yml
+          if-no-files-found: error

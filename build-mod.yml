@@ -1,0 +1,50 @@
+name: Build mod
+
+on:
+  push:
+    paths:
+      - 'mod/**'
+      - '.github/workflows/build-mod.yml'
+  pull_request:
+    paths:
+      - 'mod/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make wrapper executable
+        run: chmod +x mod/gradlew
+
+      - name: Build
+        working-directory: mod
+        run: ./gradlew build --no-daemon --stacktrace
+
+      - name: Show artifact hashes
+        shell: bash
+        run: |
+          cd mod/build/libs
+          sha256sum *.jar || true
+          ls -l
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: zontasvisuals-jar
+          path: mod/build/libs/zontasvisuals-*.jar
+          if-no-files-found: error

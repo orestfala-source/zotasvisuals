@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Zontas Visuals</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="violet">
+
+  <canvas id="bg" class="bg"></canvas>
+  <div class="bg-shade"></div>
+
+
+  <header class="nav">
+    <div class="brand"><img src="logo.png" class="brand-logo" alt="" /><span>Zontas<b>Visuals</b></span><span class="brand-ver" id="brand-ver">v1.2</span></div>
+
+    <nav class="tabs off" id="tabs">
+      <button class="tab-btn active" data-tab="play" data-i18n-title="tabHome">
+        <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
+        <span data-i18n="tabHome"></span>
+      </button>
+      <button class="tab-btn" data-tab="workshop" data-i18n-title="tabWorkshop">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>
+        <span data-i18n="tabWorkshop"></span>
+      </button>
+      <button class="tab-btn" data-tab="news" data-i18n-title="tabNews">
+        <svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/></svg>
+        <span data-i18n="tabNews"></span>
+      </button>
+      <button class="tab-btn" data-tab="tools" data-i18n-title="tabTools">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg>
+        <span data-i18n="tabTools"></span>
+      </button>
+      <button class="tab-btn" data-tab="boost" data-i18n-title="tabBoost">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+        <span data-i18n="tabBoost"></span>
+      </button>
+      <button class="tab-btn" data-tab="settings" data-i18n-title="tabSettings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <span data-i18n="tabSettings"></span>
+      </button>
+    </nav>
+
+    <div class="nav-right">
+
+      <div class="pop-wrap" id="theme-wrap">
+        <button class="icon-btn" id="btn-theme" data-i18n-title="setTheme">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/></svg>
+        </button>
+        <div class="pop glass" id="theme-pop"><div class="pop-title" data-i18n="setTheme"></div><div class="theme-list" id="theme-list-pop"></div></div>
+      </div>
+
+      <button class="icon-btn" id="btn-dl" data-i18n-title="downloads">
+        <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        <span class="dl-ring" id="dl-ring"></span>
+      </button>
+
+      <div class="acc-wrap pop-wrap" id="acc-wrap">
+        <button class="acc-chip" id="acc-chip">
+          <img id="acc-head" class="head" alt="" />
+          <span class="acc-chip-text">
+            <span class="acc-name"><span id="acc-name"></span> <span id="acc-offline" class="tag-offline hidden" data-i18n="offlineTag"></span></span>
+            <span class="acc-sub" id="acc-sub"></span>
+          </span>
+        </button>
+        <div class="pop glass acc-menu" id="acc-menu">
+          <div class="menu-sec" data-i18n="zaccTitle"></div>
+          <div id="zacc-box"></div>
+          <div class="menu-sec" data-i18n="mcTitle"></div>
+          <div class="acc-info" id="acc-info">
+            <button id="btn-account" class="menu-item"></button>
+            <button id="btn-nick" class="menu-item" data-i18n="nickLogin"></button>
+          </div>
+          <div class="nick-form hidden" id="nick-form">
+            <input id="nick-input" class="input small nick" maxlength="16" spellcheck="false" />
+            <div class="nick-btns">
+              <button id="nick-ok" class="btn-accent btn sm">OK</button>
+              <button id="nick-cancel" class="btn-ghost btn sm">✕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="win-btns">
+        <button id="btn-min" data-i18n-title="minimize"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+        <button id="btn-max" data-i18n-title="maximize"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+        <button id="btn-close" class="close" data-i18n-title="close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+
+<div id="mini-bar" class="mini-bar">
+  <img src="logo.png" class="mini-logo" alt="" />
+  <div class="mini-info">
+    <b id="mini-profile">Zontas Visuals</b>
+    <span id="mini-status" class="hint"></span>
+  </div>
+  <button id="mini-play" class="btn btn-accent sm">▶</button>
+  <button id="mini-back" class="icon-btn" title="Розгорнути">⤢</button>
+</div>
+
+
+  <section id="view-loading" class="view active center"><div class="loader"></div></section>
+
+
+  <section id="view-activate" class="view center">
+    <div class="activate glass">
+      <img src="logo.png" class="act-logo" alt="" />
+      <div class="pill"><span class="pulse"></span> <span data-i18n="status"></span></div>
+      <h1 class="act-title">Zontas Visuals</h1>
+      <p class="hint act-sub" data-i18n="heroLine2"></p>
+      <div class="card-title" data-i18n="activateTitle"></div>
+      <p class="hint" data-i18n="activateHint"></p>
+      <div class="row-input">
+        <input id="key-input" class="input mono" placeholder="ZV-XXXX-XXXX-XXXX" spellcheck="false" autocomplete="off" />
+        <button id="btn-activate" class="btn-accent btn" data-i18n="activateBtn"></button>
+      </div>
+      <p id="activate-error" class="msg"></p>
+      <div class="divider"></div>
+      <div class="buy-row">
+        <span class="hint" data-i18n="noKey"></span>
+        <button id="btn-buy" class="btn-ghost btn sm" data-i18n="buyTg"></button>
+      </div>
+      <div class="divider"></div>
+      <div class="buy-row">
+        <span class="hint" data-i18n="zaccRequired"></span>
+        <button id="btn-zacc-in" class="btn-ghost btn sm" data-i18n="zSignIn"></button>
+        <button id="btn-zacc-up" class="btn-ghost btn sm" data-i18n="zUp"></button>
+      </div>
+      <p id="zacc-line" class="hint"></p>
+    </div>
+  </section>
+
+
+  <section id="view-main" class="view col">
+
+
+    <div id="tab-play" class="tab active home">
+      <img id="skin-img" class="skin" alt="" />
+
+      <div class="profiles" id="profiles"></div>
+
+      <div class="home-left">
+        <div class="pill" id="channel-pill"><span class="pulse"></span> <span id="channel-text"></span></div>
+        <h1 class="h-hero" id="build-title" data-i18n="readyTitle"></h1>
+        <div class="meta">
+          <span id="build-sub"></span>
+          <span class="dotsep">·</span>
+          <span><span data-i18n="metaRam"></span> <span id="meta-ram">4</span> <span data-i18n="gb"></span></span>
+          <span class="dotsep" id="mods-sep">·</span>
+          <span id="meta-mods"></span>
+          <span id="hero-owner" class="owner hidden"></span>
+        </div>
+        <div class="play-row">
+          <button id="btn-play" class="btn-accent btn play"></button>
+          <button id="btn-hero-activate" class="btn-ghost btn hidden" data-i18n="activateKey"></button>
+          <button id="btn-home-mods" class="btn-ghost btn"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><span data-i18n="tabWorkshop"></span></button>
+          <button id="btn-home-dir" class="btn-ghost btn icon-only" data-i18n-title="setDir"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+          <button id="btn-home-boost" class="btn-ghost btn icon-only" data-i18n-title="tabBoost"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></button>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress"><div id="progress-bar"></div></div>
+          <div class="progress-top">
+            <span id="status-text" class="hint"></span>
+            <span id="license-info" class="hint"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-cards">
+        <div class="glass panel news">
+          <div class="panel-head"><span data-i18n="newsTitle"></span><button class="link" id="btn-all-news" data-i18n="allNews"></button></div>
+          <div id="home-news" class="news-list"></div>
+        </div>
+        <div class="glass panel servers">
+          <div class="panel-head"><span data-i18n="recentServers"></span></div>
+          <div id="server-list" class="server-list"></div>
+        </div>
+        <div class="glass panel outfit">
+          <div class="panel-head"><span data-i18n="outfitTitle"></span><button id="btn-to-wardrobe" class="link" data-i18n="outfitOpen"></button></div>
+          <div id="outfit-list" class="outfit-list"></div>
+        </div>
+      </div>
+      <div class="ticker hidden"><div id="ticker"></div></div>
+    </div>
+
+
+    <div id="tab-workshop" class="tab page">
+      <div class="page-head">
+        <div>
+          <h2 class="h-section" data-i18n="wsTitle"></h2>
+          <p class="hint" data-i18n="wsSub"></p>
+        </div>
+        <div class="seg" id="ws-type">
+          <button class="active" data-type="mod" data-i18n="wsTypeMod"></button>
+          <button data-type="resourcepack" data-i18n="wsTypeRp"></button>
+          <button data-type="shader" data-i18n="wsTypeSh"></button>
+        </div>
+        <div class="seg" id="ws-mode">
+          <button class="active" data-mode="browse" data-i18n="wsBrowse"></button>
+          <button data-mode="installed" data-i18n="wsInstalled"></button>
+        </div>
+      </div>
+      <div class="ws-grid">
+        <div class="ws-main">
+          <div class="ws-tools" id="ws-tools">
+            <div class="search glass-soft">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="ws-q" data-i18n-ph="wsSearch" spellcheck="false" />
+            </div>
+            <button id="ws-dir" class="btn-ghost btn"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="wsFolder"></span></button>
+          </div>
+          <div class="ws-sortrow" id="ws-sortrow">
+            <div class="seg" id="ws-sort">
+              <button class="active" data-sort="relevance" data-i18n="sRel"></button>
+              <button data-sort="downloads" data-i18n="sDl"></button>
+              <button data-sort="follows" data-i18n="sFol"></button>
+              <button data-sort="newest" data-i18n="sNew"></button>
+              <button data-sort="updated" data-i18n="sUpd"></button>
+            </div>
+            <span class="hint" id="ws-count"></span>
+          </div>
+          <div id="ws-list" class="ws-list"></div>
+          <button id="ws-more" class="btn-ghost btn wide hidden" data-i18n="wsMore"></button>
+        </div>
+        <aside class="ws-side glass">
+          <div class="side-title" data-i18n="wsTarget"></div>
+          <div id="ws-profiles" class="side-cats"></div>
+          <div class="side-title mt" data-i18n="wsCategory"></div>
+          <div id="ws-cats" class="side-cats"></div>
+        </aside>
+      </div>
+    </div>
+
+
+    <div id="tab-cosmetics" class="tab page">
+      <div class="page-head">
+        <div>
+          <h2 class="h-section" data-i18n="cosTitle"></h2>
+          <p class="hint" data-i18n="cosSub"></p>
+        </div>
+      </div>
+      <div id="cosmetics-note" class="note hidden" data-i18n="cosLoginNote"></div>
+      <div class="seg" id="slot-tabs">
+        <button class="chip active" data-slot="cape" data-i18n="slot_cape"></button>
+        <button class="chip" data-slot="hat" data-i18n="slot_hat"></button>
+        <button class="chip" data-slot="wings" data-i18n="slot_wings"></button>
+        <button class="chip" data-slot="pet" data-i18n="slot_pet"></button>
+        <button class="chip" data-slot="backpack" data-i18n="slot_backpack"></button>
+      </div>
+      <div id="cosmetics-grid" class="cosmetics-grid"></div>
+    </div>
+
+
+    <div id="tab-news" class="tab page">
+      <div class="page-head">
+        <div>
+          <h2 class="h-section" data-i18n="tabNews"></h2>
+          <p class="hint" data-i18n="newsSub"></p>
+        </div>
+      </div>
+      <div id="news-list" class="news-page"></div>
+    </div>
+
+
+    <div id="tab-tools" class="tab page">
+      <div class="page-head">
+        <div>
+          <h2 class="h-section" data-i18n="tabTools"></h2>
+          <p class="hint" data-i18n="toolsSub"></p>
+        </div>
+      </div>
+      <div class="settings" id="tools-root"></div>
+    </div>
+
+
+    <div id="tab-boost" class="tab page">
+      <div class="page-head">
+        <div>
+          <h2 class="h-section" data-i18n="boostTitle"></h2>
+          <p class="hint" data-i18n="boostSub"></p>
+        </div>
+        <button id="boost-refresh" class="btn-ghost btn sm" data-i18n="boostRefresh"></button>
+      </div>
+
+      <div class="boost-hero glass">
+        <div class="boost-hero-top">
+          <div class="boost-bolt"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+          <div class="boost-hero-text">
+            <div class="boost-title">Zontas Boost</div>
+            <div class="hint" data-i18n="boostHeroHint"></div>
+          </div>
+          <div class="boost-score">
+            <b id="boost-fps">—</b>
+            <span data-i18n="boostFpsNow"></span>
+          </div>
+        </div>
+
+        <div class="boost-presets" id="boost-presets">
+          <button class="boost-card" data-preset="balanced">
+            <span class="boost-card-name" data-i18n="boostBalanced"></span>
+            <span class="boost-card-hint" data-i18n="boostBalancedHint"></span>
+            <span class="boost-card-fps">260+ FPS</span>
+          </button>
+          <button class="boost-card" data-preset="performance">
+            <span class="boost-card-name" data-i18n="boostPerf"></span>
+            <span class="boost-card-hint" data-i18n="boostPerfHint"></span>
+            <span class="boost-card-fps">360+ FPS</span>
+          </button>
+          <button class="boost-card" data-preset="max">
+            <span class="boost-card-name" data-i18n="boostMax"></span>
+            <span class="boost-card-hint" data-i18n="boostMaxHint"></span>
+            <span class="boost-card-fps">500+ FPS</span>
+          </button>
+        </div>
+
+        <div class="boost-controls">
+          <label class="boost-ctl">
+            <span><span data-i18n="boostFpsCap"></span> <b id="boost-fps-val">500</b></span>
+            <input id="boost-fps-range" type="range" min="60" max="1000" step="10" value="500" />
+          </label>
+          <label class="boost-ctl">
+            <span><span data-i18n="boostRenderDist"></span> <b id="boost-rd-val">8</b></span>
+            <input id="boost-rd-range" type="range" min="4" max="24" step="1" value="8" />
+          </label>
+          <label class="boost-toggle"><input id="boost-shadows" type="checkbox" class="switch" /><span data-i18n="boostShadows"></span></label>
+          <label class="boost-toggle"><input id="boost-clouds" type="checkbox" class="switch" /><span data-i18n="boostClouds"></span></label>
+        </div>
+
+        <div class="boost-foot">
+          <span id="boost-info" class="hint"></span>
+          <button id="boost-apply" class="btn-accent btn"></button>
+        </div>
+      </div>
+
+      <div class="boost-grid">
+        <div class="glass panel boost-tip">
+          <b data-i18n="boostTip1Title"></b>
+          <span class="hint" data-i18n="boostTip1"></span>
+        </div>
+        <div class="glass panel boost-tip">
+          <b data-i18n="boostTip2Title"></b>
+          <span class="hint" data-i18n="boostTip2"></span>
+        </div>
+        <div class="glass panel boost-tip">
+          <b data-i18n="boostTip3Title"></b>
+          <span class="hint" data-i18n="boostTip3"></span>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="tab-settings" class="tab page">
+      <div class="page-head">
+        <div>
+          <h2 class="h-section" data-i18n="setTitle"></h2>
+          <p class="hint" data-i18n="setSub"></p>
+        </div>
+      </div>
+      <div class="settings">
+        <div class="group-label" data-i18n="setTheme"></div>
+        <div class="theme-cards" id="theme-list"></div>
+
+        <div class="group-label" data-i18n="secLicense"></div>
+        <div class="group glass">
+          <div class="set-row">
+            <div>
+              <div class="set-title"><span data-i18n="setLicense"></span> <span id="license-badge" class="badge">STABLE</span></div>
+              <code id="license-key" class="hint"></code>
+              <div id="license-owner" class="hint owner hidden"></div>
+            </div>
+            <button id="btn-license-logout" class="btn-ghost btn sm danger"></button>
+          </div>
+        </div>
+
+        <div class="group-label" data-i18n="secGame"></div>
+        <div class="group glass">
+          <div class="set-row">
+            <div><div class="set-title" data-i18n="setRam"></div><div class="hint" data-i18n="setRamHint"></div></div>
+            <div class="inline">
+              <input id="ram-range" type="range" min="2048" max="16384" step="512" />
+              <span class="ram-val"><span id="ram-value" class="accent">4096</span> <span data-i18n="mb"></span></span>
+            </div>
+          </div>
+          <div class="set-row">
+            <div><div class="set-title" data-i18n="setDir"></div><code id="game-dir" class="hint"></code></div>
+            <button id="btn-open-dir" class="btn-ghost btn sm" data-i18n="open"></button>
+          </div>
+          <div class="set-row">
+            <div><div class="set-title" data-i18n="setJava"></div><div class="hint" data-i18n="setJavaHint"></div></div>
+            <div class="inline">
+              <input id="java-path" class="input mono small" placeholder="java" />
+              <button id="btn-java" class="btn-ghost btn sm" data-i18n="pick"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-label" data-i18n="secLook"></div>
+        <div class="group glass">
+          <div class="set-row">
+            <div class="set-title" data-i18n="setLang"></div>
+            <div class="seg" id="langSwitcher">
+              <button class="lang-btn" data-lang="uk">Українська</button>
+              <button class="lang-btn" data-lang="ru">Русский</button>
+              <button class="lang-btn" data-lang="en">English</button>
+              <button class="lang-btn" data-lang="pl">Polski</button>
+            </div>
+          </div>
+          <label class="set-row clickable">
+            <div><div class="set-title" data-i18n="setReduceMotion"></div><div class="hint" data-i18n="setReduceMotionHint"></div></div>
+            <input id="reduce-motion" type="checkbox" class="switch" />
+          </label>
+          <div class="set-row">
+            <div><div class="set-title" data-i18n="setFont"></div><div class="hint" data-i18n="setFontHint"></div></div>
+            <select id="ui-font" class="input small" style="max-width:210px">
+              <option value="system">Segoe UI</option>
+              <option value="rounded">Segoe UI Variable</option>
+              <option value="tech">Consolas</option>
+              <option value="serif">Georgia</option>
+            </select>
+          </div>
+          <div class="set-row">
+            <div><div class="set-title" data-i18n="setBg"></div><div class="hint" data-i18n="setBgHint"></div></div>
+            <div class="inline">
+              <button id="btn-bg" class="btn-ghost btn sm" data-i18n="pickBg"></button>
+              <button id="btn-bg-clear" class="btn-ghost btn sm" data-i18n="bgReset"></button>
+            </div>
+          </div>
+          <label class="set-row clickable">
+            <div><div class="set-title" data-i18n="setMini"></div><div class="hint" data-i18n="setMiniHint"></div></div>
+            <input id="mini-mode" type="checkbox" class="switch" />
+          </label>
+        </div>
+
+        <div class="group-label" data-i18n="secBehavior"></div>
+        <div class="group glass">
+          <label class="set-row clickable">
+            <div><div class="set-title" data-i18n="setMinimize"></div><div class="hint" data-i18n="setMinimizeHint"></div></div>
+            <input id="close-on-launch" type="checkbox" class="switch" />
+          </label>
+        </div>
+        <div class="hint version" id="app-version"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <div id="zauth" class="modal-back hidden">
+    <div class="auth-modal glass">
+      <button id="zauth-close" class="icon-btn auth-close" aria-label="Close">&#10005;</button>
+      <aside class="auth-left">
+        <div class="auth-logo-ring"><img src="logo.png" class="auth-logo" alt="" /></div>
+        <div class="auth-brand">Zontas <b>Visuals</b></div>
+        <div class="auth-brand-sub" data-i18n="authLauncher"></div>
+        <div class="auth-ver" data-i18n="authVersion"></div>
+      </aside>
+      <div class="auth-right">
+        <h2 id="zauth-title" class="auth-title"></h2>
+        <p id="zauth-sub" class="auth-sub"></p>
+        <div class="auth-tabs" id="zauth-mode">
+          <button class="active" data-m="in" data-i18n="zIn"></button>
+          <button data-m="up" data-i18n="zUp"></button>
+        </div>
+        <form id="zauth-form" class="zauth-form">
+          <label class="auth-field" id="wrap-email">
+            <span class="auth-label" id="lbl-email"></span>
+            <input id="za-email" class="input" spellcheck="false" autocomplete="username" />
+          </label>
+          <label class="auth-field hidden" id="wrap-login">
+            <span class="auth-label" data-i18n="authLoginLabel"></span>
+            <input id="za-login" class="input" maxlength="16" spellcheck="false" autocomplete="off" />
+          </label>
+          <label class="auth-field">
+            <span class="auth-label" data-i18n="authPassLabel"></span>
+            <input id="za-pass" class="input" type="password" autocomplete="current-password" />
+          </label>
+          <button id="za-submit" class="btn auth-submit" type="submit"></button>
+        </form>
+        <p id="za-msg" class="msg"></p>
+        <p class="hint auth-note" data-i18n="zNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast glass"></div>
+  <script src="i18n.js"></script>
+  <script src="i18n-extra.js"></script>
+  <script src="i18n-v2.js"></script>
+  <script src="i18n-v3.js"></script>
+  <script src="i18n-v4.js"></script>
+  <script src="i18n-v5.js"></script>
+  <script src="i18n-boost.js"></script>
+  <script src="bg.js"></script>
+  <script src="renderer.js"></script>
+  <script src="tools-ui.js"></script>
+  <script src="skin-ui.js"></script>
+  <script src="vm.js"></script>
+  <script src="updater-ui.js"></script>
+  <script src="axi-walk.js"></script>
+</body>
+</html>
