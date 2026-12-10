@@ -1,0 +1,22 @@
+# Gradle build outputs
+/mod/.gradle/
+/mod/build/
+/mod/run/
+
+# Launcher build outputs (launcher/build/ holds icons and NSIS include - keep it)
+/launcher/node_modules/
+/launcher/dist/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Local / generated
+/release/
+/proof-*/
+*.bak-updater
+*.zip
+Thumbs.db
+.DS_Store
